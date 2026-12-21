@@ -19,5 +19,5 @@ Redesigned static frontend for **Shastika Global Impex Private Limited** (Erode,
 
 ## Notes for Next Phase
 - Replace placeholder gallery items with original farm/event photos inside `assets/`.
-- Replace `assets/logo-mark.svg` with the official company logo file if desired.
+- Official Shastika Global Impex logo (`assets/logo.png` & `assets/favicon.png`) integrated across header, footer, and favicon.
 - Connect `contact.html` RFQ form and footer email input to a live backend or form endpoint (currently uses direct `mailto:` and WhatsApp handoff).

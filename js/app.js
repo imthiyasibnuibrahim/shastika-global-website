@@ -37,7 +37,7 @@
       <header class="site-header">
         <div class="nav-inner">
           <a href="index.html" class="brand" aria-label="${D.company.legalName} Home">
-            <img src="assets/logo-mark.svg" alt="${D.company.name} Logo" width="30" height="30" />
+            <img src="assets/logo.png" alt="${D.company.name} Logo" height="30" />
             <div class="brand-text">
               <span class="brand-name">${D.company.name}</span>
               <span class="brand-sub">Private Limited</span>
@@ -89,7 +89,7 @@
           <div class="footer-grid">
             <div>
               <a href="index.html" class="brand">
-                <img src="assets/logo-mark.svg" alt="${c.name} Logo" width="32" height="32" />
+                <img src="assets/logo.png" alt="${c.name} Logo" height="34" />
                 <div class="brand-text">
                   <span class="brand-name">${c.name}</span>
                   <span class="brand-sub">Private Limited</span>

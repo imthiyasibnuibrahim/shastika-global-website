@@ -331,9 +331,10 @@ p {
 }
 
 .brand img {
-  width: 30px;
   height: 30px;
-  border-radius: 8px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-text {
@@ -1142,6 +1143,14 @@ p {
   object-position: center top;
   border: 2px solid #ffffff;
   box-shadow: 0 2px 8px rgba(20, 30, 14, 0.1);
+}
+
+.story-author img.logo-avatar {
+  object-fit: contain;
+  object-position: center;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 12px;
 }
 
 .story-author strong {
