@@ -180,8 +180,10 @@
           <p>Hand-graded, multi-inspected, and packed for international standards. Available in FCL and LCL with custom packaging.</p>
         </div>
 
-        <div class="program-grid">
-          <article class="program-card">
+        <div class="program-grid" id="program-grid">
+          <div class="program-indicator" id="program-indicator" aria-hidden="true"></div>
+
+          <article class="program-card" data-program-card="0" tabindex="0" aria-pressed="false" aria-label="Select Coconut card">
             <div class="program-media">
               <img src="assets/product-coconut.jpg" alt="Husked and semi-husked Indian coconuts" loading="lazy" />
             </div>
@@ -196,10 +198,10 @@
               <li><span class="check-dot">&#10003;</span> Dehusked Coconut</li>
               <li><span class="check-dot">&#10003;</span> Tender Coconut</li>
             </ul>
-            <a href="contact.html?product=Coconut" class="btn btn-dark">Request Quote</a>
+            <a href="contact.html?product=Coconut" class="btn program-btn">Request Quote</a>
           </article>
 
-          <article class="program-card featured">
+          <article class="program-card is-active is-selected" data-program-card="1" tabindex="0" aria-pressed="true" aria-label="Select Banana card">
             <div class="program-media">
               <img src="assets/product-banana.jpg" alt="Export-grade Cavendish bananas" loading="lazy" />
             </div>
@@ -214,31 +216,31 @@
               <li><span class="check-dot">&#10003;</span> Nendran Banana</li>
               <li><span class="check-dot">&#10003;</span> Red Banana</li>
             </ul>
-            <a href="contact.html?product=Banana" class="btn btn-olive">Request Quote</a>
+            <a href="contact.html?product=Banana" class="btn program-btn">Request Quote</a>
           </article>
 
-          <article class="program-card">
+          <article class="program-card" data-program-card="2" tabindex="0" aria-pressed="false" aria-label="Select Watermelon card">
             <div class="program-media">
               <img src="assets/product-watermelon.jpg" alt="Fresh Black Diamond watermelons" loading="lazy" />
             </div>
             <div class="program-card-head">
-              <h3>Melons &amp; Fresh Veg</h3>
+              <h3>Watermelon</h3>
               <span class="program-tag">Export Grade</span>
             </div>
-            <p class="program-desc">Seasonal fruits and vegetables packed in ventilated cartons or heavy-duty crates.</p>
+            <p class="program-desc">Sweet, juicy and incredibly refreshing. Hand-graded for reefer container transit.</p>
             <ul class="check-list">
               <li><span class="check-dot">&#10003;</span> Black Diamond Watermelon</li>
-              <li><span class="check-dot">&#10003;</span> Vine-Ripened Tomato</li>
-              <li><span class="check-dot">&#10003;</span> Cucumber &amp; Winter Melon</li>
-              <li><span class="check-dot">&#10003;</span> Green &amp; White Pumpkin</li>
+              <li><span class="check-dot">&#10003;</span> Peak-Maturity Harvest</li>
+              <li><span class="check-dot">&#10003;</span> Reefer Container Transit</li>
+              <li><span class="check-dot">&#10003;</span> FCL &amp; LCL Available</li>
             </ul>
-            <a href="products.html" class="btn btn-dark">View All Products</a>
+            <a href="contact.html?product=Black%20Diamond%20Watermelon" class="btn program-btn">Request Quote</a>
           </article>
         </div>
 
         <div style="text-align:center; margin-top: 32px;">
           <a href="products.html" class="text-link">
-            Explore full 7-product catalog with specifications
+            More products
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
           </a>
         </div>

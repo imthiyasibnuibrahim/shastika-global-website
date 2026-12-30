@@ -167,11 +167,13 @@
   }
 
   function renderProductCard(product) {
+    const hasDetails = Array.isArray(product.varietyDetails) && product.varietyDetails.length > 0;
     const chips = product.varieties.length > 1
       ? `<div class="variety-chips">${product.varieties
-          .map(
-            (v) =>
-              `<a class="variety-chip" href="contact.html?product=${encodeURIComponent(v)}" onclick="event.stopPropagation();">${v}</a>`
+          .map((v) =>
+            hasDetails
+              ? `<button type="button" class="variety-chip" data-product-id="${product.id}" data-variety-name="${v}">${v}</button>`
+              : `<a class="variety-chip" href="contact.html?product=${encodeURIComponent(v)}" onclick="event.stopPropagation();">${v}</a>`
           )
           .join("")}</div>`
       : "";
@@ -208,35 +210,36 @@
         <button type="button" class="modal-close" id="modal-close" aria-label="Close product details">
           ${ICONS.close}
         </button>
+
+        <!-- Step 1: Variety Category Picker (for products with varietyDetails, e.g., Coconut) -->
+        <div class="modal-picker-view" id="modal-picker-view">
+          <div class="modal-picker-head">
+            <span class="eyebrow" id="picker-eyebrow"></span>
+            <h2 id="picker-title"></h2>
+            <p id="picker-desc"></p>
+          </div>
+          <div class="variety-picker-grid" id="variety-picker-grid"></div>
+        </div>
+
+        <!-- Step 2: Detailed View (single product OR selected variety category) -->
         <div class="modal-media">
           <img id="modal-img" src="" alt="" />
         </div>
         <div class="modal-content">
-          <span class="eyebrow" id="modal-category"></span>
-          <h2 id="modal-title" style="font-size: 1.75rem;"></h2>
-          <p id="modal-desc" style="font-size: 14.5px; line-height: 1.6;"></p>
-          <div class="spec-list">
-            <div class="spec-row">
-              <span class="spec-label">Origin</span>
-              <span class="spec-value" id="modal-origin"></span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-label">Varieties</span>
-              <span class="spec-value" id="modal-varieties"></span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-label">Packaging Formats</span>
-              <span class="spec-value" id="modal-packaging"></span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-label">Shipping Options</span>
-              <span class="spec-value" id="modal-shipment"></span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-label">Pricing &amp; Lead Time</span>
-              <span class="spec-value">Available on RFQ (FOB / CIF tailored per port)</span>
-            </div>
+          <div class="modal-content-top">
+            <button type="button" class="modal-back-btn" id="modal-back-btn">&larr; All Categories</button>
+            <span class="eyebrow" id="modal-category"></span>
           </div>
+          <h2 id="modal-title" style="font-size: 1.7rem;"></h2>
+          <p id="modal-desc" style="font-size: 14px; line-height: 1.6;"></p>
+          <div class="modal-price-box" id="modal-price-box">
+            <div class="modal-price-row">
+              <span class="modal-price-label" id="modal-price-label"></span>
+              <span class="modal-price-value" id="modal-price-value"></span>
+            </div>
+            <p class="modal-price-note" id="modal-price-note"></p>
+          </div>
+          <div class="spec-list" id="modal-spec-list"></div>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
             <a id="modal-rfq" href="contact.html" class="btn btn-primary btn-sm">Request Quote ${ICONS.arrowRight}</a>
             <a id="modal-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">WhatsApp Inquiry</a>
@@ -246,39 +249,177 @@
     `;
     document.body.appendChild(wrap);
 
+    const modalEl = document.getElementById("product-modal");
+    const backBtn = document.getElementById("modal-back-btn");
+    const pickerGrid = document.getElementById("variety-picker-grid");
+    const specList = document.getElementById("modal-spec-list");
+    let currentProduct = null;
+    let inVarietyDetail = false;
+
     const closeModal = () => {
       wrap.classList.remove("open");
+      modalEl.classList.remove("varieties-mode");
       document.body.style.overflow = "";
+      inVarietyDetail = false;
+    };
+
+    const renderSpecRows = (rows) => {
+      specList.innerHTML = rows
+        .map(
+          (r) => `
+          <div class="spec-row">
+            <span class="spec-label">${r.label}</span>
+            <span class="spec-value">${r.value}</span>
+          </div>
+        `
+        )
+        .join("");
+    };
+
+    const showVarietyPicker = (p) => {
+      currentProduct = p;
+      inVarietyDetail = false;
+      document.getElementById("picker-eyebrow").textContent = `${p.category} · ${p.varietyDetails.length} Categories`;
+      document.getElementById("picker-title").textContent = `Select a ${p.name} category.`;
+      document.getElementById("picker-desc").textContent = p.fullDesc;
+      pickerGrid.innerHTML = p.varietyDetails
+        .map(
+          (v) => `
+          <button type="button" class="variety-picker-card" data-pick-variety="${v.id}">
+            <div class="variety-picker-media">
+              <img src="${v.pickerImage || v.image}" alt="${v.name}" />
+            </div>
+            <div class="variety-picker-body">
+              <div class="variety-picker-top">
+                <h3>${v.name}</h3>
+                <span class="variety-picker-tag">${v.tag}</span>
+              </div>
+              <p>${v.shortDesc}</p>
+              <div class="variety-picker-cta">
+                ${v.price ? `<span class="variety-picker-price">${v.price}</span>` : `<span></span>`}
+                <span class="variety-picker-cta-link">View Details ${ICONS.arrowRight}</span>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join("");
+      modalEl.classList.add("varieties-mode");
+    };
+
+    const showDetailView = (p, variety) => {
+      currentProduct = p;
+      modalEl.classList.remove("varieties-mode");
+      const priceBox = document.getElementById("modal-price-box");
+      if (variety) {
+        inVarietyDetail = true;
+        backBtn.textContent = `← All ${p.name} Categories`;
+        backBtn.classList.add("visible");
+        document.getElementById("modal-img").src = variety.image;
+        document.getElementById("modal-img").alt = variety.name;
+        document.getElementById("modal-category").textContent = `${p.name} · ${variety.tag}`;
+        document.getElementById("modal-title").textContent = variety.name;
+        document.getElementById("modal-desc").textContent = variety.fullDesc;
+        if (variety.price) {
+          document.getElementById("modal-price-label").textContent = variety.name;
+          document.getElementById("modal-price-value").textContent = variety.price;
+          document.getElementById("modal-price-note").textContent = `* ${variety.priceNote || ""}`;
+          priceBox.classList.add("visible");
+        } else {
+          priceBox.classList.remove("visible");
+        }
+        renderSpecRows([
+          { label: "Origin", value: variety.origin },
+          { label: "Product Form", value: variety.form },
+          { label: "Typical Applications", value: variety.uses },
+          { label: "Packaging Formats", value: variety.packaging },
+          { label: "Shipping Options", value: variety.shipment }
+        ]);
+        document.getElementById("modal-rfq").href = `contact.html?product=${encodeURIComponent(variety.name)}`;
+        document.getElementById("modal-wa").href = `https://api.whatsapp.com/send?phone=${D.company.whatsappNumber}&text=${encodeURIComponent(`Hi Shastika Global Impex, I would like a detailed export quote for ${variety.name} (${variety.price || "indicative"}).`)}`;
+      } else {
+        inVarietyDetail = false;
+        backBtn.classList.remove("visible");
+        document.getElementById("modal-img").src = p.image;
+        document.getElementById("modal-img").alt = p.name;
+        document.getElementById("modal-category").textContent = `${p.category} · ${p.grade}`;
+        document.getElementById("modal-title").textContent = p.name;
+        document.getElementById("modal-desc").textContent = p.fullDesc;
+        if (p.price) {
+          document.getElementById("modal-price-label").textContent = p.name;
+          document.getElementById("modal-price-value").textContent = p.price;
+          document.getElementById("modal-price-note").textContent = `* ${p.priceNote || ""}`;
+          priceBox.classList.add("visible");
+          renderSpecRows([
+            { label: "Origin", value: p.origin },
+            { label: "Packaging Formats", value: p.packaging },
+            { label: "Shipping Options", value: p.shipment }
+          ]);
+          document.getElementById("modal-wa").href = `https://api.whatsapp.com/send?phone=${D.company.whatsappNumber}&text=${encodeURIComponent(`Hi Shastika Global Impex, I would like a detailed export quote for ${p.name} (${p.price}).`)}`;
+        } else {
+          priceBox.classList.remove("visible");
+          renderSpecRows([
+            { label: "Origin", value: p.origin },
+            { label: "Varieties", value: p.varieties.join(", ") },
+            { label: "Packaging Formats", value: p.packaging },
+            { label: "Shipping Options", value: p.shipment },
+            { label: "Pricing & Lead Time", value: "Available on RFQ (FOB / CIF tailored per port)" }
+          ]);
+          document.getElementById("modal-wa").href = `https://api.whatsapp.com/send?phone=${D.company.whatsappNumber}&text=${encodeURIComponent(`Hi Shastika Global Impex, I would like pricing and export specs for ${p.name}.`)}`;
+        }
+        document.getElementById("modal-rfq").href = `contact.html?product=${encodeURIComponent(p.name)}`;
+      }
     };
 
     wrap.addEventListener("click", (e) => {
       if (e.target === wrap) closeModal();
+      const pick = e.target.closest("[data-pick-variety]");
+      if (pick && currentProduct && currentProduct.varietyDetails) {
+        const v = currentProduct.varietyDetails.find((item) => item.id === pick.dataset.pickVariety);
+        if (v) showDetailView(currentProduct, v);
+      }
+    });
+    backBtn.addEventListener("click", () => {
+      if (currentProduct && currentProduct.varietyDetails) {
+        showVarietyPicker(currentProduct);
+      }
     });
     document.getElementById("modal-close").addEventListener("click", closeModal);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && wrap.classList.contains("open")) closeModal();
+      if (e.key === "Escape" && wrap.classList.contains("open")) {
+        if (inVarietyDetail && currentProduct && currentProduct.varietyDetails) {
+          showVarietyPicker(currentProduct);
+        } else {
+          closeModal();
+        }
+      }
     });
 
-    window.openProductModal = function (productId) {
+    window.openProductModal = function (productId, varietyName) {
       const p = D.products.find((item) => item.id === productId);
       if (!p) return;
-      document.getElementById("modal-img").src = p.image;
-      document.getElementById("modal-img").alt = p.name;
-      document.getElementById("modal-category").textContent = `${p.category} · ${p.grade}`;
-      document.getElementById("modal-title").textContent = p.name;
-      document.getElementById("modal-desc").textContent = p.fullDesc;
-      document.getElementById("modal-origin").textContent = p.origin;
-      document.getElementById("modal-varieties").textContent = p.varieties.join(", ");
-      document.getElementById("modal-packaging").textContent = p.packaging;
-      document.getElementById("modal-shipment").textContent = p.shipment;
-      document.getElementById("modal-rfq").href = `contact.html?product=${encodeURIComponent(p.name)}`;
-      document.getElementById("modal-wa").href = `https://wa.me/${D.company.whatsappNumber}?text=${encodeURIComponent(`Hello Shastika Global Impex, I would like pricing and export specs for ${p.name}.`)}`;
+      if (Array.isArray(p.varietyDetails) && p.varietyDetails.length > 0) {
+        if (varietyName) {
+          const v = p.varietyDetails.find((item) => item.name === varietyName);
+          showDetailView(p, v || null);
+        } else {
+          showVarietyPicker(p);
+        }
+      } else {
+        showDetailView(p, null);
+      }
       wrap.classList.add("open");
       document.body.style.overflow = "hidden";
     };
 
     document.addEventListener("click", (e) => {
-      if (e.target.closest(".variety-chip")) return;
+      const chipBtn = e.target.closest("button.variety-chip[data-variety-name]");
+      if (chipBtn) {
+        e.stopPropagation();
+        window.openProductModal(chipBtn.dataset.productId, chipBtn.dataset.varietyName);
+        return;
+      }
+      if (e.target.closest("a.variety-chip")) return;
       const card = e.target.closest("[data-product-id]");
       if (card) {
         window.openProductModal(card.dataset.productId);
@@ -287,7 +428,7 @@
     document.addEventListener("keydown", (e) => {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-product-id]")) {
         e.preventDefault();
-        window.openProductModal(e.target.dataset.productId);
+        window.openProductModal(e.target.dataset.productId, e.target.dataset.varietyName);
       }
     });
   }
@@ -788,12 +929,130 @@
     });
   }
 
+  function setupProgramSelection() {
+    const grid = document.getElementById("program-grid");
+    const indicator = document.getElementById("program-indicator");
+    if (!grid || !indicator) return;
+
+    const cards = Array.from(grid.querySelectorAll("[data-program-card]"));
+    if (!cards.length) return;
+
+    let selectedCard = grid.querySelector(".program-card.is-selected") || cards[1] || cards[0];
+    let activeCard = selectedCard;
+
+    const positionIndicator = (target, instant) => {
+      if (!target) return;
+      const gridRect = grid.getBoundingClientRect();
+      const cardRect = target.getBoundingClientRect();
+      const x = cardRect.left - gridRect.left;
+      const y = cardRect.top - gridRect.top;
+
+      if (instant) {
+        const prev = indicator.style.transition;
+        indicator.style.transition = "none";
+        indicator.style.width = `${cardRect.width}px`;
+        indicator.style.height = `${cardRect.height}px`;
+        indicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        indicator.offsetHeight; // force reflow before restoring transition
+        indicator.style.transition = prev;
+      } else {
+        indicator.style.width = `${cardRect.width}px`;
+        indicator.style.height = `${cardRect.height}px`;
+        indicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
+      indicator.classList.add("ready");
+    };
+
+    const setActive = (target, instant) => {
+      activeCard = target;
+      cards.forEach((c) => c.classList.toggle("is-active", c === target));
+      positionIndicator(target, instant);
+    };
+
+    const selectCard = (target) => {
+      selectedCard = target;
+      cards.forEach((c) => {
+        const isSel = c === target;
+        c.classList.toggle("is-selected", isSel);
+        c.setAttribute("aria-pressed", String(isSel));
+      });
+      setActive(target, false);
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener("pointerenter", () => setActive(card, false));
+      card.addEventListener("focusin", () => setActive(card, false));
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) {
+          selectCard(card);
+          return;
+        }
+        selectCard(card);
+      });
+      card.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target === card) {
+          e.preventDefault();
+          selectCard(card);
+        }
+      });
+    });
+
+    grid.addEventListener("pointerleave", () => setActive(selectedCard, false));
+    grid.addEventListener("focusout", (e) => {
+      if (!grid.contains(e.relatedTarget)) {
+        setActive(selectedCard, false);
+      }
+    });
+
+    const syncLayout = () => positionIndicator(activeCard, true);
+    requestAnimationFrame(() => setActive(selectedCard, true));
+    window.addEventListener("resize", syncLayout);
+    if (window.ResizeObserver) {
+      new ResizeObserver(syncLayout).observe(grid);
+    }
+  }
+
+  function setupCopyButtons() {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy-id]");
+      if (!btn) return;
+      const val = btn.dataset.copyId;
+      if (!val) return;
+
+      const markCopied = () => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(markCopied).catch(markCopied);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        markCopied();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderHeader();
     renderFooter();
     setupProductModal();
     setupLeadershipNotchModal();
     setupShowcaseTabs();
+    setupProgramSelection();
+    setupCopyButtons();
     renderProductsSections();
     renderGallery();
     renderCredentials();
