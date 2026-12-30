@@ -197,7 +197,7 @@ window.SHASTIKA_DATA = {
       packaging: "Ventilated master cartons or private-label retail packs",
       shipment: "FCL & LCL · Reefer Container",
       grade: "Export Grade",
-      image: "assets/product-cucumber.jpg",
+      image: "assets/product-cucumber.jpg?v=2",
       featured: false
     },
     {
