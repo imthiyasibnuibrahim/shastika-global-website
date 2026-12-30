@@ -287,11 +287,11 @@ window.SHASTIKA_DATA = {
       origin: "Tamil Nadu, India",
       shortDesc: "Handpicked for quality and freshness.",
       fullDesc: "Select a pumpkin variety below to view its photo, indicative price, and detailed export specifications.",
-      varieties: ["Green Pumpkin", "White Pumpkin"],
+      varieties: ["Yellow Pumpkin", "White Pumpkin"],
       varietyDetails: [
         {
-          id: "green-pumpkin",
-          name: "Green Pumpkin",
+          id: "yellow-pumpkin",
+          name: "Yellow Pumpkin",
           tag: "Export Grade",
           price: "₹6 / Kg",
           priceNote: "Prices shown are indicative for website display. For detailed export pricing based on quantity, packaging, and destination, please request a quote on WhatsApp.",
@@ -300,7 +300,7 @@ window.SHASTIKA_DATA = {
           image: "assets/product-pumpkin.jpg",
           pickerImage: "assets/pumpkin-green-wide.jpg",
           origin: "Tamil Nadu, India",
-          form: "Mature mottled green pumpkin with firm rind and rich saffron-orange flesh",
+          form: "Mature yellow-fleshed pumpkin with firm rind and rich saffron-yellow interior",
           uses: "Everyday cooking, retail grocery distribution, soups, curries, and food service",
           packaging: "Heavy-duty crates, eco-friendly mesh bags, or ventilated master cartons",
           shipment: "FCL & LCL · Sea Freight"
