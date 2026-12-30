@@ -165,7 +165,7 @@ window.SHASTIKA_DATA = {
       packaging: "Ventilated master cartons or heavy-duty crates",
       shipment: "FCL & LCL · Reefer Container",
       grade: "Export Grade",
-      image: "assets/product-watermelon.jpg",
+      image: "assets/product-watermelon.jpg?v=2",
       featured: true
     },
     {
@@ -181,7 +181,7 @@ window.SHASTIKA_DATA = {
       packaging: "Ventilated master cartons with cushioned protection inserts",
       shipment: "FCL & LCL · Reefer Container",
       grade: "Export Grade",
-      image: "assets/product-tomato.jpg",
+      image: "assets/product-tomato.jpg?v=2",
       featured: true
     },
     {
@@ -341,7 +341,7 @@ window.SHASTIKA_DATA = {
       packaging: "Ventilated master cartons or heavy-duty crates",
       shipment: "FCL & LCL · Sea Freight",
       grade: "Export Grade",
-      image: "assets/product-winter-melon.jpg",
+      image: "assets/product-winter-melon.jpg?v=2",
       featured: false
     }
   ],
@@ -365,14 +365,14 @@ window.SHASTIKA_DATA = {
       id: "gal-watermelon",
       title: "Black Diamond Watermelon",
       category: "Watermelon",
-      image: "assets/product-watermelon.jpg",
+      image: "assets/product-watermelon.jpg?v=2",
       note: "Replace with original farm photo in assets/"
     },
     {
       id: "gal-tomato",
       title: "Tomato Cultivation",
       category: "Tomato",
-      image: "assets/product-tomato.jpg",
+      image: "assets/product-tomato.jpg?v=2",
       note: "Replace with original cultivation photo in assets/"
     },
     {
