@@ -95,7 +95,7 @@ window.SHASTIKA_DATA = {
           form: "Whole mature coconut with full fibrous brown husk intact",
           uses: "Cooking, baking, everyday retail use, and long-storage markets",
           packaging: "Eco-friendly mesh / net bags or bulk export sacks (customized per buyer spec)",
-          shipment: "FCL & LCL · Sea Freight"
+          shipment: "FCL · Normal Container"
         },
         {
           id: "semi-husked",
@@ -111,7 +111,7 @@ window.SHASTIKA_DATA = {
           form: "Mature brown shell with neatly trimmed husk and intact top tuft",
           uses: "Middle East & Asian supermarkets, culinary retail, food service, and wholesale produce buyers",
           packaging: "Ventilated mesh / net bags or corrugated master cartons (custom counts on RFQ)",
-          shipment: "FCL & LCL · Reefer or Dry Container"
+          shipment: "FCL · Normal Container"
         },
         {
           id: "dehusked",
@@ -127,7 +127,7 @@ window.SHASTIKA_DATA = {
           form: "Shell-only coconut, completely dehusked, cleaned and graded",
           uses: "Copra production, oil extraction, desiccated coconut, and industrial food processing",
           packaging: "Heavy-duty woven bags, crates, or ventilated master cartons tailored to transit needs",
-          shipment: "FCL & LCL · Sea Freight"
+          shipment: "FCL · Normal Container"
         },
         {
           id: "tender-coconut",
@@ -143,11 +143,11 @@ window.SHASTIKA_DATA = {
           form: "Fresh whole green tender coconut with full husk intact",
           uses: "Maximum natural shelf life, premium retail presentation, beverage bars, and hospitality",
           packaging: "Ventilated corrugated master cartons or cushioned export crates (optional private label)",
-          shipment: "FCL & LCL · Reefer Container (recommended)"
+          shipment: "FCL · Normal Container"
         }
       ],
       packaging: "Eco-friendly mesh / net bags, ventilated master cartons, or heavy-duty crates",
-      shipment: "FCL & LCL · Sea Freight",
+      shipment: "FCL · Normal Container",
       grade: "Export Grade",
       image: "assets/product-coconut.jpg",
       featured: true
@@ -163,7 +163,7 @@ window.SHASTIKA_DATA = {
       fullDesc: "Sweet, juicy and incredibly refreshing. Packed with hydration and essential nutrients. Suited for FCL export.",
       varieties: ["Black Diamond Watermelon"],
       packaging: "Ventilated master cartons or heavy-duty crates",
-      shipment: "FCL & LCL · Reefer Container",
+      shipment: "FCL · Reefer Container",
       grade: "Export Grade",
       image: "assets/product-watermelon.jpg?v=2",
       featured: true
@@ -179,7 +179,7 @@ window.SHASTIKA_DATA = {
       fullDesc: "Farm-fresh tomatoes, packed with natural goodness and rich in nutrients. Handpicked for peak firmness and extended shelf life.",
       varieties: ["Tomato"],
       packaging: "Ventilated master cartons with cushioned protection inserts",
-      shipment: "FCL & LCL · Reefer Container",
+      shipment: "FCL · Reefer Container",
       grade: "Export Grade",
       image: "assets/product-tomato.jpg?v=2",
       featured: true
@@ -195,7 +195,7 @@ window.SHASTIKA_DATA = {
       fullDesc: "Crisp, cooling and naturally refreshing. Perfect for a healthy diet and everyday meals.",
       varieties: ["Cucumber"],
       packaging: "Ventilated master cartons or private-label retail packs",
-      shipment: "FCL & LCL · Reefer Container",
+      shipment: "FCL · Normal Container",
       grade: "Export Grade",
       image: "assets/product-cucumber.jpg?v=2",
       featured: false
@@ -223,7 +223,7 @@ window.SHASTIKA_DATA = {
           form: "Uniform curved green/golden export Cavendish banana hands",
           uses: "International supermarkets, wholesale produce distribution, retail, and hospitality",
           packaging: "Ventilated corrugated master cartons with vacuum-packed protection inserts",
-          shipment: "FCL & LCL · Reefer Container"
+          shipment: "FCL · Reefer Container"
         },
         {
           id: "baby-banana",
@@ -239,7 +239,7 @@ window.SHASTIKA_DATA = {
           form: "Compact, petite, short golden-yellow sweet mini banana hands (Yelakki / Elaichi)",
           uses: "Specialty grocers, gourmet retail, cafes, dessert programs, and premium gifting",
           packaging: "Ventilated corrugated master cartons with cushioned protection inserts",
-          shipment: "FCL & LCL · Reefer Container"
+          shipment: "FCL · Reefer Container"
         },
         {
           id: "nendran-banana",
@@ -255,7 +255,7 @@ window.SHASTIKA_DATA = {
           form: "Long, sturdy, slightly angular golden-yellow plantain-style Nendran banana hands",
           uses: "Chips processing, traditional cooking, ethnic grocery stores, and diaspora markets",
           packaging: "Ventilated corrugated master cartons with protective liners",
-          shipment: "FCL & LCL · Reefer Container"
+          shipment: "FCL · Reefer Container"
         },
         {
           id: "red-banana",
@@ -271,11 +271,11 @@ window.SHASTIKA_DATA = {
           form: "Plump, rich burgundy-maroon-red skinned banana hands (Sevvazhai)",
           uses: "Health-focused retail, organic/specialty markets in Europe & Japan, and hospitality",
           packaging: "Ventilated corrugated master cartons with protective inserts",
-          shipment: "FCL & LCL · Reefer Container"
+          shipment: "FCL · Reefer Container"
         }
       ],
       packaging: "Ventilated corrugated master cartons with vacuum-packed protection inserts",
-      shipment: "FCL & LCL · Reefer Container",
+      shipment: "FCL · Reefer Container",
       grade: "Export Grade",
       image: "assets/product-banana.jpg",
       featured: true
@@ -303,11 +303,12 @@ window.SHASTIKA_DATA = {
           form: "Mature yellow-fleshed pumpkin with firm rind and rich saffron-yellow interior",
           uses: "Everyday cooking, retail grocery distribution, soups, curries, and food service",
           packaging: "Heavy-duty crates, eco-friendly mesh bags, or ventilated master cartons",
-          shipment: "FCL & LCL · Sea Freight"
+          shipment: "FCL · Normal Container"
         },
         {
           id: "white-pumpkin",
           name: "White Pumpkin",
+          aka: "(Winter Melon)",
           tag: "Ash Gourd Grade",
           price: "₹8 / Kg",
           priceNote: "Prices shown are indicative for website display. For detailed export pricing based on quantity, packaging, and destination, please request a quote on WhatsApp.",
@@ -319,29 +320,13 @@ window.SHASTIKA_DATA = {
           form: "Fresh pale-green White Pumpkin (Ash Gourd) with crisp snowy-white interior flesh",
           uses: "Cooling traditional dishes, juices, confectionery, retail produce, and export",
           packaging: "Heavy-duty crates, eco-friendly mesh bags, or ventilated master cartons",
-          shipment: "FCL & LCL · Sea Freight"
+          shipment: "FCL · Normal Container"
         }
       ],
       packaging: "Heavy-duty crates, eco-friendly mesh bags, or ventilated master cartons",
-      shipment: "FCL & LCL · Sea Freight",
+      shipment: "FCL · Normal Container",
       grade: "Export Grade",
       image: "assets/product-pumpkin.jpg",
-      featured: false
-    },
-    {
-      id: "winter-melon",
-      name: "Winter Melon",
-      category: "Vegetables",
-      origin: "Tamil Nadu, India",
-      price: "₹8 / Kg",
-      priceNote: "Prices shown are indicative for website display. For detailed export pricing based on quantity, packaging, and destination, please request a quote on WhatsApp.",
-      shortDesc: "Fresh, mild and naturally nourishing.",
-      fullDesc: "Fresh, mild and naturally nourishing winter melon (ash gourd). Farm quality, chemical free, and ideal for healthy everyday meals and export.",
-      varieties: ["Winter Melon"],
-      packaging: "Ventilated master cartons or heavy-duty crates",
-      shipment: "FCL & LCL · Sea Freight",
-      grade: "Export Grade",
-      image: "assets/product-winter-melon.jpg?v=2",
       featured: false
     }
   ],
@@ -387,11 +372,11 @@ window.SHASTIKA_DATA = {
       title: "Export Grading & Cold-Chain Packhouse",
       category: "General",
       image: "assets/packhouse.jpg",
-      note: "Ventilated cartons staged for reefer loading"
+      note: "Ventilated cartons staged for normal & reefer FCL loading"
     },
     {
       id: "gal-port",
-      title: "Reefer Container & Sea Freight Logistics",
+      title: "Normal & Reefer Container Sea Freight Logistics",
       category: "General",
       image: "assets/port-logistics.jpg",
       note: "International port dispatch operations"
@@ -423,8 +408,8 @@ window.SHASTIKA_DATA = {
     {
       number: "03",
       title: "Advanced Cold Chain Logistics",
-      subtitle: "Reefer Container Loading",
-      description: "We utilize temperature-controlled packing and reefer container loading to preserve optimal freshness, color, and texture during long sea voyages.",
+      subtitle: "Normal & Reefer Container Loading",
+      description: "We utilize temperature-controlled packing with both normal and reefer FCL container loading to preserve optimal freshness, color, and texture during long sea voyages.",
       icon: "thermometer"
     },
     {
@@ -436,9 +421,9 @@ window.SHASTIKA_DATA = {
     },
     {
       number: "05",
-      title: "Flexible Shipment Options (FCL & LCL)",
-      subtitle: "Customized Packaging",
-      description: "Whether you require Full Container Loads (FCL) or Less than Container Loads (LCL), we offer customized packaging (retail, wholesale, or private label) tailored to your market requirements.",
+      title: "Full Container Load (FCL) Shipments",
+      subtitle: "Normal & Reefer · Custom Packaging",
+      description: "We specialize in Full Container Load (FCL) shipments using both normal and reefer containers, with customized packaging (retail, wholesale, or private label) tailored to your market requirements.",
       icon: "box"
     }
   ],
@@ -467,12 +452,12 @@ window.SHASTIKA_DATA = {
     {
       step: "05",
       title: "Cold Chain & Loading",
-      description: "Temperature-controlled containers."
+      description: "Normal & temperature-controlled reefer containers."
     },
     {
       step: "06",
       title: "International Shipping",
-      description: "FCL / LCL via trusted partners."
+      description: "FCL (Normal & Reefer) via trusted partners."
     },
     {
       step: "07",
@@ -546,8 +531,8 @@ window.SHASTIKA_DATA = {
       answer: "Yes, we are fully registered and recognized by the Government of India. Our active credentials include APEDA, IEC (ABPCS0605L), UDYAM (UDYAM-TN-07-0110386), and MSME certifications."
     },
     {
-      question: "Do you support FCL and LCL container shipments?",
-      answer: "Yes, we fulfill both FCL (Full Container Load) and LCL (Less than Container Load) cargo based on buyer requirements. For perishable produce, we strongly recommend temperature-controlled Reefer containers to ensure optimal freshness."
+      question: "Do you support FCL container shipments (Normal & Reefer)?",
+      answer: "Yes, we exclusively fulfill FCL (Full Container Load) cargo using both Normal and Reefer containers. Temperature-controlled Reefer containers are used for Banana, Tomato, and Black Diamond Watermelon, while Coconut, Cucumber, and Pumpkin are shipped in Normal containers."
     },
     {
       question: "What customized export packaging options do you offer?",
@@ -555,7 +540,7 @@ window.SHASTIKA_DATA = {
     },
     {
       question: "How do you maintain product freshness during long ocean transit?",
-      answer: "We enforce a strict End-to-End Cold Chain Process. Produce is harvested at peak maturity, sorted, cleaned, and immediately transferred into temperature-monitored Reefer Containers with continuous temperature tracking from the port of loading to destination."
+      answer: "We enforce a strict End-to-End Cold Chain Process. Produce is harvested at peak maturity, sorted, cleaned, and loaded into Normal or temperature-monitored Reefer FCL Containers (Reefer for Banana, Tomato, and Watermelon; Normal for Coconut, Cucumber, and Pumpkin) with monitored handling from the port of loading to destination."
     },
     {
       question: "What import compliance and shipping documentation do you provide?",

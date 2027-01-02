@@ -190,7 +190,7 @@
           <p>${product.shortDesc}</p>
           ${chips}
           <div class="product-card-footer">
-            <span>FCL &amp; LCL</span>
+            <span>${product.shipment}</span>
             <span>Specifications ${ICONS.arrowRight}</span>
           </div>
         </div>
@@ -231,6 +231,7 @@
             <span class="eyebrow" id="modal-category"></span>
           </div>
           <h2 id="modal-title" style="font-size: 1.7rem;"></h2>
+          <p class="modal-aka" id="modal-aka"></p>
           <p id="modal-desc" style="font-size: 14px; line-height: 1.6;"></p>
           <div class="modal-price-box" id="modal-price-box">
             <div class="modal-price-row">
@@ -294,6 +295,7 @@
                 <h3>${v.name}</h3>
                 <span class="variety-picker-tag">${v.tag}</span>
               </div>
+              ${v.aka ? `<span class="variety-picker-aka">${v.aka}</span>` : ""}
               <p>${v.shortDesc}</p>
               <div class="variety-picker-cta">
                 ${v.price ? `<span class="variety-picker-price">${v.price}</span>` : `<span></span>`}
@@ -311,6 +313,7 @@
       currentProduct = p;
       modalEl.classList.remove("varieties-mode");
       const priceBox = document.getElementById("modal-price-box");
+      const akaEl = document.getElementById("modal-aka");
       if (variety) {
         inVarietyDetail = true;
         backBtn.textContent = `← All ${p.name} Categories`;
@@ -319,6 +322,10 @@
         document.getElementById("modal-img").alt = variety.name;
         document.getElementById("modal-category").textContent = `${p.name} · ${variety.tag}`;
         document.getElementById("modal-title").textContent = variety.name;
+        if (akaEl) {
+          akaEl.textContent = variety.aka || "";
+          akaEl.classList.toggle("visible", Boolean(variety.aka));
+        }
         document.getElementById("modal-desc").textContent = variety.fullDesc;
         if (variety.price) {
           document.getElementById("modal-price-label").textContent = variety.name;
@@ -344,6 +351,10 @@
         document.getElementById("modal-img").alt = p.name;
         document.getElementById("modal-category").textContent = `${p.category} · ${p.grade}`;
         document.getElementById("modal-title").textContent = p.name;
+        if (akaEl) {
+          akaEl.textContent = p.aka || "";
+          akaEl.classList.toggle("visible", Boolean(p.aka));
+        }
         document.getElementById("modal-desc").textContent = p.fullDesc;
         if (p.price) {
           document.getElementById("modal-price-label").textContent = p.name;
@@ -735,9 +746,9 @@
       },
       shipping: {
         img: "assets/port-logistics.jpg",
-        alt: "Refrigerated reefer containers at maritime port terminal",
-        title: "Cold-Chain Sea Freight",
-        desc: "FCL & LCL reefer container shipping backed by Phytosanitary Certificates, Certificate of Origin, and complete customs documentation.",
+        alt: "Normal and refrigerated reefer containers at maritime port terminal",
+        title: "Normal & Reefer Sea Freight",
+        desc: "FCL normal and reefer container shipping (Reefer for Banana, Tomato & Watermelon; Normal for all other products), backed by Phytosanitary Certificates, Certificate of Origin, and complete customs documentation.",
         cta: "View Compliance",
         href: "certifications.html"
       }
